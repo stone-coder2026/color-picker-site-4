@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Countdown Timer | Free Online Tool</title>
+    <meta name="description" content="Free simple countdown timer, set minutes and seconds instantly. Perfect for study, meetings, and events, no sign up required.">
+    <meta name="keywords" content="countdown timer, free online timer, simple countdown tool">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 百度统计代码 -->
+    <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?3eb2f47bfe511c9ea3725aeae8538e21";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-lg max-w-sm w-full text-center">
+        <h1 class="text-2xl font-bold mb-6">Countdown Timer</h1>
+        <div class="flex gap-4 justify-center mb-6">
+            <div>
+                <label class="block text-sm text-gray-600 mb-1">Minutes</label>
+                <input type="number" id="minutes" value="1" class="border rounded px-3 py-2 w-20 text-center">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-600 mb-1">Seconds</label>
+                <input type="number" id="seconds" value="0" class="border rounded px-3 py-2 w-20 text-center">
+            </div>
+        </div>
+        <div id="display" class="text-5xl font-bold mb-6">01:00</div>
+        <div class="flex gap-3 justify-center">
+            <button onclick="startTimer()" class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600">Start</button>
+            <button onclick="resetTimer()" class="bg-gray-500 text-white px-6 py-2 rounded-full hover:bg-gray-600">Reset</button>
+        </div>
+    </div>
+    <script>
+        let timerInterval;
+        let totalSeconds;
+        const display = document.getElementById("display");
+        function updateDisplay() {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            display.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            const mins = parseInt(document.getElementById("minutes").value) || 0;
+            const secs = parseInt(document.getElementById("seconds").value) || 0;
+            totalSeconds = mins * 60 + secs;
+            if (totalSeconds <= 0) return alert("Please enter a valid time");
+            updateDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                updateDisplay();
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time's up!");
+                }
+            }, 1000);
+        }
+        function resetTimer() {
+            clearInterval(timerInterval);
+            document.getElementById("minutes").value = 1;
+            document.getElementById("seconds").value = 0;
+            display.innerText = "01:00";
+        }
+    </script>
+</body>
+</html>
